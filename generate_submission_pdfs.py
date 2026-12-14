@@ -48,6 +48,8 @@ ROLL_NO = "2500321530198"
 BRANCH = "CSE-AIML (2nd Year)"
 INSTITUTION = "B.Tech CSE-AIML — 2nd Year Academic Submission"
 SUBMISSION_DATE = "December 2026"
+GITHUB_URL = "https://github.com/mr-srajan16/EXPENZ"
+GITHUB_CLONE_URL = "https://github.com/mr-srajan16/EXPENZ.git"
 
 NAVY = colors.HexColor("#0F172A")
 BLUE = colors.HexColor("#1E3A8A")
@@ -277,6 +279,7 @@ def build_dataset_proof_pdf(data: dict[str, Any], out_path: Path) -> None:
     sec1_rows = [
         ["Dataset / System Name:", Paragraph("EXPENZ Personal Finance Relational Ledger (Oracle SQL / SQLite Adapter)", st["small"])],
         ["Account Owner (Demo):", Paragraph(f"{STUDENT_NAME} (@{data['user']['username']}) | Roll No: {ROLL_NO}", st["small"])],
+        ["GitHub Repository:", Paragraph(GITHUB_CLONE_URL, st["small"])],
         ["Database Schema:", Paragraph("6 Normalized Tables (USERS, CATEGORIES, TRANSACTIONS, BUDGETS, SAVINGS_GOALS, RECURRING_TRANSACTIONS)", st["small"])],
         ["Analytical Views:", Paragraph("5 SQL Views (VW_TRANSACTIONS_DETAIL, VW_MONTHLY_SUMMARY, VW_CATEGORY_EXPENSES, VW_BUDGET_UTILIZATION, VW_SAVINGS_GOALS_PROGRESS)", st["small"])],
         ["File Formats Provided:", Paragraph("Oracle SQL DDL (schema.sql), Live CSV/XLSX Exports, Power BI Datasets, PDF Reports", st["small"])],
@@ -765,6 +768,7 @@ def build_academic_report_pdf(data: dict[str, Any], out_path: Path) -> None:
         ["Project Title:", "EXPENZ — Smart Personal Finance & Expense Management System"],
         ["Domain:", "Personal FinTech / Data Analytics & Business Intelligence"],
         ["Submission Date:", SUBMISSION_DATE],
+        ["GitHub Repository:", GITHUB_CLONE_URL],
         ["Technology Stack:", "Python 3.11, Streamlit, Oracle SQL / SQLite Adapter, Pandas, Plotly, Power BI"],
     ]
     t_info = Table(info_rows, colWidths=[50 * mm, 128 * mm])
