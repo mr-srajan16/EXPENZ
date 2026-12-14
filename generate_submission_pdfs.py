@@ -46,7 +46,10 @@ from modules.transactions import format_inr, get_transactions
 STUDENT_NAME = "Srajan Gupta"
 ROLL_NO = "2500321530198"
 BRANCH = "CSE-AIML (2nd Year)"
-INSTITUTION = "B.Tech CSE-AIML — 2nd Year Academic Submission"
+PROJECT_TITLE = "Expenz - Personal Expense Tracker and Budget Dashboard"
+DOMAIN = "Banking and Finance"
+EVALUATION_INSTITUTION = "HCLTech Career Shaper"
+INSTITUTION = "HCLTech Career Shaper — Academic Project"
 SUBMISSION_DATE = "December 2026"
 GITHUB_URL = "https://github.com/mr-srajan16/EXPENZ"
 GITHUB_CLONE_URL = "https://github.com/mr-srajan16/EXPENZ.git"
@@ -197,11 +200,11 @@ def _pdf1_page1_bg(canvas, doc):
     canvas.drawString(16 * mm, PAGE_H - 11.5 * mm, "DATASET PROOF & METADATA REPORT")
 
     canvas.setFillColor(SKY)
-    canvas.setFont("Helvetica-Bold", 8.8)
+    canvas.setFont("Helvetica-Bold", 8.6)
     canvas.drawString(
         16 * mm,
         PAGE_H - 17.5 * mm,
-        "Project: EXPENZ — Smart Personal Finance & Expense Management System | B.Tech CSE-AIML",
+        f"Project: {PROJECT_TITLE} | {EVALUATION_INSTITUTION}",
     )
 
     canvas.setFillColor(colors.HexColor("#CBD5E1"))
@@ -228,7 +231,7 @@ def _pdf1_page2_bg(canvas, doc):
     canvas.setFillColor(SLATE_LIGHT)
     canvas.setFont("Helvetica", 7.5)
     canvas.drawString(16 * mm, PAGE_H - 11 * mm, "DATASET PROOF & METADATA REPORT")
-    canvas.drawRightString(PAGE_W - 16 * mm, PAGE_H - 11 * mm, f"EXPENZ | {BRANCH}")
+    canvas.drawRightString(PAGE_W - 16 * mm, PAGE_H - 11 * mm, EVALUATION_INSTITUTION)
     canvas.setStrokeColor(BORDER)
     canvas.setLineWidth(0.5)
     canvas.line(16 * mm, PAGE_H - 13.5 * mm, PAGE_W - 16 * mm, PAGE_H - 13.5 * mm)
@@ -277,13 +280,13 @@ def build_dataset_proof_pdf(data: dict[str, Any], out_path: Path) -> None:
     # Section 1
     story.append(Paragraph("1. DATASET IDENTITY & ORIGINAL SOURCE", st["sec_h"]))
     sec1_rows = [
-        ["Dataset / System Name:", Paragraph("EXPENZ Personal Finance Relational Ledger (Oracle SQL / SQLite Adapter)", st["small"])],
-        ["Account Owner (Demo):", Paragraph(f"{STUDENT_NAME} (@{data['user']['username']}) | Roll No: {ROLL_NO}", st["small"])],
+        ["Project Title:", Paragraph(PROJECT_TITLE, st["small"])],
+        ["Domain & Institution:", Paragraph(f"{DOMAIN} | Evaluation Institution: {EVALUATION_INSTITUTION}", st["small"])],
+        ["Account Owner (Demo):", Paragraph(f"{STUDENT_NAME} (@{data['user']['username']}) | Roll No: {ROLL_NO} | {BRANCH}", st["small"])],
         ["GitHub Repository:", Paragraph(GITHUB_CLONE_URL, st["small"])],
         ["Database Schema:", Paragraph("6 Normalized Tables (USERS, CATEGORIES, TRANSACTIONS, BUDGETS, SAVINGS_GOALS, RECURRING_TRANSACTIONS)", st["small"])],
         ["Analytical Views:", Paragraph("5 SQL Views (VW_TRANSACTIONS_DETAIL, VW_MONTHLY_SUMMARY, VW_CATEGORY_EXPENSES, VW_BUDGET_UTILIZATION, VW_SAVINGS_GOALS_PROGRESS)", st["small"])],
-        ["File Formats Provided:", Paragraph("Oracle SQL DDL (schema.sql), Live CSV/XLSX Exports, Power BI Datasets, PDF Reports", st["small"])],
-        ["Integrity Check:", Paragraph(f"{len(txs)} Verified Transactions | {len(cats)} Categories | {len(budgets)} Budgets | {len(goals)} Goals | 0 Null Keys", st["small"])],
+        ["File Formats & Check:", Paragraph(f"Oracle SQL DDL, CSV/XLSX, Power BI, PDF | {len(txs)} Verified Txns | 0 Null Keys", st["small"])],
     ]
     t1 = Table(sec1_rows, colWidths=[44 * mm, 134 * mm])
     t1.setStyle(
@@ -684,16 +687,16 @@ def _pdf2_cover_bg(canvas, doc):
     canvas.drawString(16 * mm, PAGE_H - 12 * mm, INSTITUTION)
 
     canvas.setFillColor(colors.white)
-    canvas.setFont("Helvetica-Bold", 21)
-    canvas.drawString(16 * mm, PAGE_H - 22 * mm, "EXPENZ: SMART PERSONAL")
-    canvas.drawString(16 * mm, PAGE_H - 30.5 * mm, "FINANCE DASHBOARD")
+    canvas.setFont("Helvetica-Bold", 20)
+    canvas.drawString(16 * mm, PAGE_H - 22 * mm, "EXPENZ: PERSONAL EXPENSE")
+    canvas.drawString(16 * mm, PAGE_H - 30.5 * mm, "TRACKER & BUDGET DASHBOARD")
 
     canvas.setFillColor(colors.HexColor("#E2E8F0"))
     canvas.setFont("Helvetica-Bold", 9.5)
     canvas.drawString(
         16 * mm,
         PAGE_H - 38.5 * mm,
-        "Executive Personal Finance Analytics, Oracle SQL Architecture & Power BI Scorecard",
+        "Banking & Finance Analytics, Oracle SQL Architecture & Power BI Scorecard",
     )
     canvas.setFillColor(colors.HexColor("#94A3B8"))
     canvas.setFont("Helvetica", 7.8)
@@ -718,8 +721,8 @@ def _pdf2_inner_bg(canvas, doc):
     page_num = doc.page
     canvas.setFillColor(SLATE_LIGHT)
     canvas.setFont("Helvetica", 7.5)
-    canvas.drawString(16 * mm, PAGE_H - 11 * mm, "EXPENZ PERSONAL FINANCE — ACADEMIC PROJECT REPORT")
-    canvas.drawRightString(PAGE_W - 16 * mm, PAGE_H - 11 * mm, BRANCH)
+    canvas.drawString(16 * mm, PAGE_H - 11 * mm, "EXPENZ — ACADEMIC PROJECT REPORT")
+    canvas.drawRightString(PAGE_W - 16 * mm, PAGE_H - 11 * mm, EVALUATION_INSTITUTION)
     canvas.setStrokeColor(BORDER)
     canvas.setLineWidth(0.5)
     canvas.line(16 * mm, PAGE_H - 13.5 * mm, PAGE_W - 16 * mm, PAGE_H - 13.5 * mm)
@@ -765,8 +768,9 @@ def build_academic_report_pdf(data: dict[str, Any], out_path: Path) -> None:
         ["Candidate Name:", STUDENT_NAME],
         ["Candidate Roll No:", ROLL_NO],
         ["Branch & Academic Year:", BRANCH],
-        ["Project Title:", "EXPENZ — Smart Personal Finance & Expense Management System"],
-        ["Domain:", "Personal FinTech / Data Analytics & Business Intelligence"],
+        ["Project Title:", PROJECT_TITLE],
+        ["Domain:", DOMAIN],
+        ["Evaluation Institution:", EVALUATION_INSTITUTION],
         ["Submission Date:", SUBMISSION_DATE],
         ["GitHub Repository:", GITHUB_CLONE_URL],
         ["Technology Stack:", "Python 3.11, Streamlit, Oracle SQL / SQLite Adapter, Pandas, Plotly, Power BI"],
