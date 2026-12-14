@@ -1,0 +1,86 @@
+-- ============================================================================
+-- EXPENZ: Sample Oracle SQL Seed Data Script
+-- Note: Use modules/demo.py or the app UI to generate a hashed demo account,
+-- or run this script directly in Oracle SQL*Plus / SQL Developer for testing.
+-- Password hash below corresponds to bcrypt hash of 'Demo@1234' placeholder;
+-- replace with a freshly generated hash from Python bcrypt if logging in via UI.
+-- ============================================================================
+
+INSERT INTO USERS (USERNAME, FULL_NAME, EMAIL, PASSWORD_HASH, MONTHLY_INCOME_GOAL, PREFERRED_THEME, CURRENCY, IS_DEMO)
+VALUES (
+    'srajan_demo',
+    'Srajan Gupta',
+    'srajan.gupta@expenz.local',
+    '$2b$12$LJ3m4ys3Lk0TSwH4Q9QvXe2x7F8N9x5hY4mZpK6oQeR7vW1uX2y3a',
+    75000.00,
+    'light',
+    'INR',
+    1
+);
+
+-- Default Expense Categories for Demo User (USER_ID = 1)
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Food & Dining', 'Expense', '🍽️', '#1E3A8A', 1);
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Shopping', 'Expense', '🛍️', '#7C3AED', 1);
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Transportation', 'Expense', '🚗', '#2563EB', 1);
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Education', 'Expense', '🎓', '#4F46E5', 1);
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Entertainment', 'Expense', '🎬', '#9333EA', 1);
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Healthcare', 'Expense', '🩺', '#10B981', 1);
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Rent', 'Expense', '🏠', '#0F172A', 1);
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Bills & Utilities', 'Expense', '⚡', '#0284C7', 1);
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Travel', 'Expense', '✈️', '#6366F1', 1);
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Groceries', 'Expense', '🛒', '#059669', 1);
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Personal Care', 'Expense', '✨', '#A855F7', 1);
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Investments', 'Expense', '📈', '#14B8A6', 1);
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Other', 'Expense', '📦', '#64748B', 1);
+
+-- Default Income Categories
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Salary', 'Income', '💼', '#10B981', 1);
+INSERT INTO CATEGORIES (USER_ID, CATEGORY_NAME, CATEGORY_TYPE, ICON, COLOR, IS_DEFAULT) VALUES (1, 'Freelance', 'Income', '💻', '#7C3AED', 1);
+
+-- Sample Transactions
+INSERT INTO TRANSACTIONS (USER_ID, CATEGORY_ID, AMOUNT, TX_TYPE, TX_DATE, PAYMENT_METHOD, DESCRIPTION, NOTES)
+VALUES (1, 14, 65000.00, 'Income', DATE '2026-12-01', 'Net Banking', 'Monthly Tech Internship Stipend', 'Credited to HDFC Bank');
+
+INSERT INTO TRANSACTIONS (USER_ID, CATEGORY_ID, AMOUNT, TX_TYPE, TX_DATE, PAYMENT_METHOD, DESCRIPTION, NOTES)
+VALUES (1, 15, 14500.00, 'Income', DATE '2026-12-05', 'UPI', 'Data Analytics Dashboard Freelance', 'Milestone 1 payment');
+
+INSERT INTO TRANSACTIONS (USER_ID, CATEGORY_ID, AMOUNT, TX_TYPE, TX_DATE, PAYMENT_METHOD, DESCRIPTION, NOTES)
+VALUES (1, 7, 14000.00, 'Expense', DATE '2026-12-02', 'Net Banking', 'Apartment Monthly Rent', 'December rent');
+
+INSERT INTO TRANSACTIONS (USER_ID, CATEGORY_ID, AMOUNT, TX_TYPE, TX_DATE, PAYMENT_METHOD, DESCRIPTION, NOTES)
+VALUES (1, 10, 4250.00, 'Expense', DATE '2026-12-03', 'UPI', 'Monthly Supermarket Groceries', 'DMart & Blinkit');
+
+INSERT INTO TRANSACTIONS (USER_ID, CATEGORY_ID, AMOUNT, TX_TYPE, TX_DATE, PAYMENT_METHOD, DESCRIPTION, NOTES)
+VALUES (1, 1, 1850.00, 'Expense', DATE '2026-12-06', 'UPI', 'Weekend Dinner with Friends', 'Split bill via GPay');
+
+INSERT INTO TRANSACTIONS (USER_ID, CATEGORY_ID, AMOUNT, TX_TYPE, TX_DATE, PAYMENT_METHOD, DESCRIPTION, NOTES)
+VALUES (1, 8, 2100.00, 'Expense', DATE '2026-12-07', 'Credit Card', 'Electricity & Fiber Broadband', 'Airtel Xstream + BESCOM');
+
+INSERT INTO TRANSACTIONS (USER_ID, CATEGORY_ID, AMOUNT, TX_TYPE, TX_DATE, PAYMENT_METHOD, DESCRIPTION, NOTES)
+VALUES (1, 12, 8000.00, 'Expense', DATE '2026-12-08', 'Net Banking', 'Nifty 50 Index Mutual Fund SIP', 'Monthly systematic investment');
+
+-- Sample Monthly Budgets
+INSERT INTO BUDGETS (USER_ID, CATEGORY_ID, BUDGET_MONTH, BUDGET_YEAR, BUDGET_AMOUNT)
+VALUES (1, NULL, 12, 2026, 45000.00);
+
+INSERT INTO BUDGETS (USER_ID, CATEGORY_ID, BUDGET_MONTH, BUDGET_YEAR, BUDGET_AMOUNT)
+VALUES (1, 1, 12, 2026, 6000.00);
+
+INSERT INTO BUDGETS (USER_ID, CATEGORY_ID, BUDGET_MONTH, BUDGET_YEAR, BUDGET_AMOUNT)
+VALUES (1, 10, 12, 2026, 6500.00);
+
+-- Sample Savings Goals
+INSERT INTO SAVINGS_GOALS (USER_ID, GOAL_NAME, TARGET_AMOUNT, SAVED_AMOUNT, TARGET_DATE, PRIORITY, STATUS, NOTES)
+VALUES (1, 'New Laptop', 85000.00, 52000.00, DATE '2027-04-30', 'High', 'Pending', 'For data science & analytics coursework');
+
+INSERT INTO SAVINGS_GOALS (USER_ID, GOAL_NAME, TARGET_AMOUNT, SAVED_AMOUNT, TARGET_DATE, PRIORITY, STATUS, NOTES)
+VALUES (1, 'Emergency Fund', 100000.00, 68000.00, DATE '2027-08-31', 'High', 'Pending', '6-month safety cushion');
+
+-- Sample Recurring Transactions
+INSERT INTO RECURRING_TRANSACTIONS (USER_ID, CATEGORY_ID, TITLE, AMOUNT, TX_TYPE, PAYMENT_METHOD, FREQUENCY, START_DATE, NEXT_DUE_DATE, IS_ACTIVE, NOTES)
+VALUES (1, 7, 'Monthly Rent', 14000.00, 'Expense', 'Net Banking', 'Monthly', DATE '2026-12-01', DATE '2027-01-01', 1, 'Auto-tracked monthly rent');
+
+INSERT INTO RECURRING_TRANSACTIONS (USER_ID, CATEGORY_ID, TITLE, AMOUNT, TX_TYPE, PAYMENT_METHOD, FREQUENCY, START_DATE, NEXT_DUE_DATE, IS_ACTIVE, NOTES)
+VALUES (1, 14, 'Monthly Salary / Stipend', 65000.00, 'Income', 'Net Banking', 'Monthly', DATE '2026-12-01', DATE '2027-01-01', 1, 'Primary monthly income');
+
+COMMIT;

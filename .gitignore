@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+database/*.db
+database/*.sqlite
+exports/*.csv
+exports/*.xlsx
+exports/*.pdf
+!exports/Srajan_Gupta_EXPENZ_*.pdf
+.pytest_cache/
+.streamlit/secrets.toml
