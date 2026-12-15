@@ -33,6 +33,7 @@ from modules.demo import DEMO_PASSWORD, DEMO_USERNAME, ensure_demo_user
 from modules.insights import render_insights_page
 from modules.recurring import process_due_recurring_transactions, render_recurring_page
 from modules.reports import render_reports_page
+from modules.retail_dataset import render_retail_dataset_page
 from modules.savings import render_savings_page
 from modules.transactions import format_inr, render_transactions_page
 from powerbi.export_datasets import export_powerbi_csvs, fetch_powerbi_datasets
@@ -381,6 +382,8 @@ def main() -> None:
         render_reports_page(user)
     elif selected_page == "📊 Power BI Hub":
         _render_powerbi_hub_page(user)
+    elif selected_page == "📦 Retail Dataset EDA":
+        render_retail_dataset_page(theme_mode)
     elif selected_page == "👤 Profile & Settings":
         _render_profile_page(user)
 

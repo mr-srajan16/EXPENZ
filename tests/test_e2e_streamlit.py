@@ -36,6 +36,7 @@ def test_streamlit_app_auth_and_demo_navigation(isolated_test_db):
         "📅 Financial Calendar",
         "📤 Import & Export",
         "📊 Power BI Hub",
+        "📦 Retail Dataset EDA",
         "👤 Profile & Settings",
     ]
     for page in pages_to_check:

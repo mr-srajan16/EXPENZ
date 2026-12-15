@@ -24,6 +24,7 @@ NAV_PAGES = [
     "📅 Financial Calendar",
     "📤 Import & Export",
     "📊 Power BI Hub",
+    "📦 Retail Dataset EDA",
     "👤 Profile & Settings",
 ]
 
